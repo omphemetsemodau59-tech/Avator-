@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Dossier — PAUL · Concour UK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400..600&family=Archivo:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d0c0b;
+  --ink2:#15130f;
+  --paper:#ece5d8;
+  --cream:#f4eee2;
+  --muted:#8d8madjust;
+  --muted:#9a9183;
+  --line:#2a2620;
+  --accent:#c0392b;
+  --accent-soft:#d35a4c;
+  --gold:#b89968;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--ink);
+  color:var(--cream);
+  font-family:'Archivo',sans-serif;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 28px}
+.mono{font-family:'Space Mono',monospace;letter-spacing:.04em}
+.label{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-soft)}
+.serif{font-family:'Fraunces',serif}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;
+  padding:80px 0 64px;
+  border-bottom:1px solid var(--line);
+  overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 90% at 85% 10%, rgba(192,57,43,.16), transparent 55%),
+            radial-gradient(80% 60% at 0% 100%, rgba(184,153,104,.07), transparent 60%);
+  pointer-events:none;
+}
+.hero-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:54px;position:relative}
+.hero-top .label{color:var(--muted)}
+.tag{border:1px solid var(--accent);color:var(--accent-soft);padding:5px 11px;border-radius:2px;font-size:10px}
+.kicker{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:18px;position:relative}
+.name{
+  font-family:'Fraunces',serif;font-weight:300;
+  font-size:clamp(88px,17vw,170px);line-height:.86;
+  letter-spacing:-.02em;position:relative;
+  margin-bottom:24px;
+}
+.name b{font-weight:600;font-style:italic;color:var(--accent)}
+.subhead{font-family:'Fraunces',serif;font-style:italic;font-weight:400;font-size:clamp(20px,3.4vw,30px);color:var(--paper);max-width:680px;position:relative}
+.dek{margin-top:22px;max-width:600px;color:var(--muted);font-size:15px;position:relative}
+
+/* ---------- SECTION ---------- */
+section{padding:62px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:34px}
+.sec-num{font-family:'Space Mono',monospace;color:var(--accent);font-size:13px}
+.sec-title{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(28px,4.6vw,40px);letter-spacing:-.01em;line-height:1.05}
+.sec-intro{color:var(--muted);max-width:640px;font-size:15.5px;margin-bottom:36px}
+
+/* ---------- FUNNEL ---------- */
+.funnel{display:flex;flex-direction:column;gap:3px}
+.frow{display:grid;grid-template-columns:185px 1fr 100px;align-items:center;gap:18px;
+  background:var(--ink2);border:1px solid var(--line);border-left:3px solid var(--line);
+  padding:16px 20px;border-radius:3px}
+.frow.leak{border-left-color:var(--accent)}
+.frow.ok{border-left-color:var(--gold)}
+.fstage{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--cream)}
+.fstage small{display:block;color:var(--muted);font-size:10px;letter-spacing:.05em;margin-top:3px}
+.fbar{height:9px;background:#211d18;border-radius:6px;overflow:hidden;position:relative}
+.fbar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--gold),#d8b87f)}
+.frow.leak .fbar i{background:linear-gradient(90deg,var(--accent),var(--accent-soft))}
+.fval{text-align:right;font-family:'Space Mono',monospace}
+.fval b{font-size:20px;color:var(--cream);display:block}
+.fval span{font-size:10px;color:var(--muted)}
+.verdict{margin-top:26px;display:flex;gap:22px;flex-wrap:wrap}
+.vcard{flex:1;min-width:240px;background:var(--ink2);border:1px solid var(--line);border-radius:4px;padding:22px}
+.vcard .label{margin-bottom:9px}
+.vcard h4{font-family:'Fraunces',serif;font-weight:500;font-size:19px;margin-bottom:8px;color:var(--accent-soft)}
+.vcard p{font-size:14px;color:var(--paper);line-height:1.5}
+.vcard .stat{font-family:'Space Mono',monospace;color:var(--cream);font-weight:700}
+
+/* ---------- SNAPSHOT ---------- */
+.snap{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.snap .col{display:flex;flex-direction:column;gap:18px}
+.fact{border-bottom:1px solid var(--line);padding-bottom:14px}
+.fact .label{display:block;margin-bottom:5px;color:var(--muted)}
+.fact p{font-size:15px;color:var(--cream)}
+.fact p b{color:var(--accent-soft);font-weight:600}
+.pull{font-family:'Fraunces',serif;font-style:italic;font-size:23px;line-height:1.35;color:var(--paper);
+  border-left:3px solid var(--accent);padding:6px 0 6px 22px;margin:8px 0}
+
+/* ---------- JOURNEY ---------- */
+.stage{display:grid;grid-template-columns:54px 1fr;gap:22px;margin-bottom:8px}
+.stage .rail{display:flex;flex-direction:column;align-items:center}
+.dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:'Space Mono',monospace;
+  font-size:13px;border:1px solid var(--line);background:var(--ink2);color:var(--muted);flex:none}
+.stage.work .dot{border-color:var(--gold);color:var(--gold)}
+.stage.fail .dot{border-color:var(--accent);color:var(--accent-soft);background:rgba(192,57,43,.08)}
+.spine{width:1px;flex:1;background:var(--line);margin:6px 0}
+.stage:last-child .spine{display:none}
+.scard{background:var(--ink2);border:1px solid var(--line);border-radius:5px;padding:22px 24px;margin-bottom:26px}
+.scard.fail{border-color:rgba(192,57,43,.4)}
+.scard .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.scard h3{font-family:'Fraunces',serif;font-weight:500;font-size:21px}
+.badge{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:4px 9px;border-radius:2px}
+.badge.g{background:rgba(184,153,104,.13);color:var(--gold);border:1px solid rgba(184,153,104,.35)}
+.badge.r{background:rgba(192,57,43,.12);color:var(--accent-soft);border:1px solid rgba(192,57,43,.4)}
+.scard .think{font-family:'Fraunces',serif;font-style:italic;font-size:16px;color:var(--paper);margin-bottom:12px}
+.scard p{font-size:14.5px;color:var(--muted)}
+.scard p+p{margin-top:9px}
+.scard .why{color:var(--cream)}
+
+/* ---------- GRID LISTS ---------- */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:5px;padding:22px}
+.card .label{margin-bottom:10px}
+.card h4{font-family:'Fraunces',serif;font-weight:500;font-size:18px;margin-bottom:8px}
+.card p{font-size:14px;color:var(--muted);line-height:1.5}
+
+/* ---------- OFFERS ---------- */
+.offer{display:grid;grid-template-columns:42px 1fr auto;gap:18px;align-items:center;
+  background:var(--ink2);border:1px solid var(--line);border-radius:5px;padding:18px 22px;margin-bottom:12px}
+.offer .rank{font-family:'Fraunces',serif;font-size:30px;color:var(--accent);line-height:1}
+.offer h4{font-family:'Archivo';font-weight:600;font-size:16px;margin-bottom:4px}
+.offer p{font-size:13.5px;color:var(--muted)}
+.offer .fixes{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--gold);border:1px solid rgba(184,153,104,.3);padding:5px 10px;border-radius:2px;white-space:nowrap}
+.nodisc{margin-top:16px;font-family:'Fraunces',serif;font-style:italic;font-size:17px;color:var(--accent-soft);
+  border-top:1px solid var(--line);padding-top:18px}
+
+/* ---------- MESSAGE TABLE ---------- */
+.mtable{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.mrow{display:grid;grid-template-columns:150px 1fr;gap:0;background:var(--ink2)}
+.mrow .mhead{padding:18px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mrow .mbody{padding:18px 20px;border-bottom:1px solid var(--line)}
+.mrow:last-child .mhead,.mrow:last-child .mbody{border-bottom:none}
+.mhead .label{display:block;margin-bottom:6px}
+.mhead .st{font-family:'Space Mono',monospace;font-size:11px;color:var(--muted)}
+.mbody .say{font-family:'Fraunces',serif;font-style:italic;font-size:17px;color:var(--cream);margin-bottom:6px;line-height:1.4}
+.mbody .note{font-size:13px;color:var(--muted)}
+
+/* ---------- CLOSE ---------- */
+.close{padding:72px 0;text-align:center}
+.close .q{font-family:'Fraunces',serif;font-style:italic;font-weight:400;font-size:clamp(26px,4.5vw,40px);
+  line-height:1.25;max-width:760px;margin:0 auto 22px}
+.close .q b{color:var(--accent);font-style:normal;font-weight:600}
+.close .by{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.foot{padding:30px 0 60px;text-align:center;color:var(--muted);font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em}
+
+@media(max-width:680px){
+  .snap,.cards,.cards.three{grid-template-columns:1fr}
+  .frow{grid-template-columns:1fr;gap:10px}
+  .fval{text-align:left}
+  .offer{grid-template-columns:auto 1fr;}
+  .offer .fixes{grid-column:1/-1}
+  .mrow{grid-template-columns:1fr}
+  .mrow .mhead{border-right:none}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="label">Confidential Customer Dossier</span>
+      <span class="tag mono">CONCOUR UK · WK2 IN MARKET</span>
+    </div>
+    <div class="kicker">The buyer your ads reached — and your funnel lost</div>
+    <h1 class="name">PA<b>U</b>L</h1>
+    <p class="subhead">He stopped scrolling. He clicked. He stood at the door — and the door never opened.</p>
+    <p class="dek">Built from 16 days of live Meta data and the Easy-Win Playbook. Paul is one of the 607 people who came to the site, one of the 0 who bought. This is who he is, why he left, and exactly what brings him back to checkout.</p>
+  </div>
+</div>
+
+<!-- 01 THE DATA SPINE -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">[01]</span><h2 class="sec-title">Where We Lost Paul</h2></div>
+    <p class="sec-intro">£282 across 16 days reached ~35,000 people. The top of the funnel performed. Then it collapsed — twice. Paul drops at the two red bars, and everything in this dossier exists to fix those two moments.</p>
+
+    <div class="funnel">
+      <div class="frow ok">
+        <div class="fstage">Reach → Visit<small>Cold awareness</small></div>
+        <div class="fbar"><i style="width:100%"></i></div>
+        <div class="fval"><b>607</b><span>sessions · +300%</span></div>
+      </div>
+      <div class="frow leak">
+        <div class="fstage">Visit → Add to Cart<small>The desire & trust gap</small></div>
+        <div class="fbar"><i style="width:13%"></i></div>
+        <div class="fval"><b>0.99%</b><span>6 carts · vs 5–8%</span></div>
+      </div>
+      <div class="frow ok">
+        <div class="fstage">Cart → Checkout<small>Intent is real</small></div>
+        <div class="fbar"><i style="width:67%"></i></div>
+        <div class="fval"><b>67%</b><span>4 reached pay</span></div>
+      </div>
+      <div class="frow leak">
+        <div class="fstage">Checkout → Buy<small>The friction wall</small></div>
+        <div class="fbar"><i style="width:2%"></i></div>
+        <div class="fval"><b>0%</b><span>0 purchases</span></div>
+      </div>
+    </div>
+
+    <div class="verdict">
+      <div class="vcard">
+        <span class="label">Leak One</span>
+        <h4>Paul lands and leaves</h4>
+        <p>Only <span class="stat">1 in 100</span> visitors add to cart, against a <span class="stat">5–8%</span> norm. The ad made a promise the page didn't keep in five seconds. This is desire and trust, not traffic.</p>
+      </div>
+      <div class="vcard">
+        <span class="label">Leak Two</span>
+        <h4>Paul reaches pay and bolts</h4>
+        <p>All 4 who reached checkout abandoned — <span class="stat">100%</span>. Surprise cost, no risk reversal, no reason to act now. The product was right; the door had a lock on it.</p>
+      </div>
+      <div class="vcard">
+        <span class="label">The Upside</span>
+        <h4>The math already works</h4>
+        <p>Lift checkout to a modest <span class="stat">2%</span> and you book ~12 sales at a <span class="stat">£23</span> CPA on the same traffic. Easily inside a luxury AOV. Nothing about acquisition needs fixing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 WHO IS PAUL -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">[02]</span><h2 class="sec-title">Who Paul Is</h2></div>
+    <p class="sec-intro">Not the mass market. The discerning, time-poor, money-comfortable buyer that a cold luxury launch in the UK actually attracts — and the one most likely to walk if you make him work for it.</p>
+    <div class="snap">
+      <div class="col">
+        <div class="fact"><span class="label">Profile</span><p><b>38</b>, lives in the commuter belt, works in or near London. Director-level or runs his own thing.</p></div>
+        <div class="fact"><span class="label">Money</span><p>Household income <b>£90k–£130k</b>. Has the cash. Does <b>not</b> spend it carelessly.</p></div>
+        <div class="fact"><span class="label">Buying identity</span><p>Buys the <b>signal and the self-reward</b>, not the spec sheet. Quiet luxury over loud logos.</p></div>
+        <div class="fact"><span class="label">Also buying for</span><p>His partner. A gift. The Easy-Win filter's <b>"giftable"</b> trait is live in his basket.</p></div>
+      </div>
+      <div class="col">
+        <p class="pull">"I have money. What I don't have is patience for an unknown brand making me feel like I might be the idiot who got fooled."</p>
+        <div class="fact"><span class="label">His core fear</span><p>Reputational risk. Spending on a brand <b>nobody's heard of</b> and being wrong about it.</p></div>
+        <div class="fact"><span class="label">What he rewards</span><p>Provenance, proof, and frictionlessness. Make it feel <b>safe and effortless</b> and he commits fast.</p></div>
+        <div class="fact"><span class="label">Playbook frame</span><p>Right now Paul is a <b>"reason"</b> — curiosity from an ad. The first purchase is what earns the <b>"season."</b></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 THE JOURNEY -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">[03]</span><h2 class="sec-title">Paul, Ad to Abandon</h2></div>
+    <p class="sec-intro">Walk it in his head. Two stages work. Two stages break. The break is never about the product — it's about what Paul isn't being given at the exact moment he needs it.</p>
+
+    <div class="stage work">
+      <div class="rail"><div class="dot">01</div><div class="spine"></div></div>
+      <div class="scard">
+        <div class="top"><h3>The Scroll-Stop</h3><span class="badge g">Working — don't touch</span></div>
+        <p class="think">"Okay, that's beautiful. Who are these people?"</p>
+        <p class="why">Evening, on his phone, mid-feed. The creative is strong enough to interrupt a cold stranger — that's the hardest job in the business and it's done. 698 landing-page views, ~£0.25 each.</p>
+      </div>
+    </div>
+
+    <div class="stage fail">
+      <div class="rail"><div class="dot">02</div><div class="spine"></div></div>
+      <div class="scard fail">
+        <div class="top"><h3>The Five-Second Verdict</h3><span class="badge r">Leak — 99% leave</span></div>
+        <p class="think">"Never heard of them. No reviews. Is this even real? I'll look later." — and later never comes.</p>
+        <p class="why">The page doesn't keep the ad's promise instantly. No founder story, no proof, no press, no answer to <em>why this, why now, why trust you</em>. For a luxury buyer, an unknown brand with no provenance reads as risk, not exclusivity. He bounces in seconds.</p>
+      </div>
+    </div>
+
+    <div class="stage work">
+      <div class="rail"><div class="dot">03</div><div class="spine"></div></div>
+      <div class="scard">
+        <div class="top"><h3>The Quiet Background Check</h3><span class="badge g">High-intent signal</span></div>
+        <p class="why">The 6 who added to cart did their homework — opened a tab, searched the brand, checked Instagram to see if it's "a real thing." Intent is genuine: 4 of 6 pushed on to checkout. These are your Pauls.</p>
+      </div>
+    </div>
+
+    <div class="stage fail">
+      <div class="rail"><div class="dot">04</div></div>
+      <div class="scard fail">
+        <div class="top"><h3>The Friction Wall</h3><span class="badge r">Leak — 100% abandon</span></div>
+        <p class="think">"Wait — how much for shipping? No returns mentioned? I'm handing my card to a brand I met twenty minutes ago. Nah."</p>
+        <p class="why">A surprise cost, no visible guarantee, no reason to finish now instead of "thinking about it." Paul is one decision away and gets one reason to stop. He takes it. Zero purchases isn't disinterest — it's an unlocked-but-closed door.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 DIGITAL HABITS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">[04]</span><h2 class="sec-title">How Paul Behaves Digitally</h2></div>
+    <p class="sec-intro">Design the fix around the device and the rituals he actually uses — not the ones we wish he used.</p>
+    <div class="cards">
+      <div class="card"><span class="label">Discovery</span><h4>Feed-native, evenings & weekends</h4><p>Finds brands inside the Instagram and Facebook feed while decompressing. Doesn't go looking — gets found. Your placement is exactly right.</p></div>
+      <div class="card"><span class="label">Device</span><h4>Mobile-first, desktop-considered</h4><p>The impulse is captured on phone; bigger considered purchases sometimes finish on laptop. The mobile page and mobile checkout are where the money is won or lost.</p></div>
+      <div class="card"><span class="label">Verification ritual</span><h4>He leaves to check you out</h4><p>Before trusting an unknown brand he opens a second tab: brand name + "reviews," Trustpilot, the Instagram grid. If proof isn't easy to find, the cart dies. Bring the proof <em>onto</em> the page.</p></div>
+      <div class="card"><span class="label">Attention</span><h4>Skims, decides fast, rarely returns</h4><p>Reads in glances and judges legitimacy in seconds. "I'll come back" is a polite no. Capture or retarget him — there is no organic second visit.</p></div>
+      <div class="card"><span class="label">Payment</span><h4>Trust-gated, surprise-allergic</h4><p>Comfortable with Apple Pay / one-tap for brands he trusts; allergic to surprise shipping and bare card forms from strangers. Every unexpected field is an exit.</p></div>
+      <div class="card"><span class="label">Subscription stance</span><h4>Warm for consumables, cold otherwise</h4><p>Per the playbook's filter, recurring billing only lands if the product is genuinely used up on a cadence. For a one-off luxury item, lead with the single purchase — don't force a back-end that doesn't fit Paul's behaviour.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 BROADER CONTEXT -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">[05]</span><h2 class="sec-title">How Paul Operates, Broadly</h2></div>
+    <p class="sec-intro">The patterns underneath the purchase — the operating system that explains every choice above.</p>
+    <div class="cards three">
+      <div class="card"><span class="label">Identity over features</span><h4>He's buying who it makes him</h4><p>Specs are table stakes. Paul pays for what owning it says about his taste and standing. Sell the meaning; let the features reassure.</p></div>
+      <div class="card"><span class="label">Friction is the enemy</span><h4>Time-poor, decision-fatigued</h4><p>Every extra step, surprise, or unanswered question spends down a budget that's already low by evening. Remove friction and you remove most objections.</p></div>
+      <div class="card"><span class="label">Trust is earned, not begged</span><h4>You can't fight to keep him</h4><p>Win his confidence up front and he's loyal and high-LTV. Chase him after he's decided to leave and he's gone. The job is to make him <em>want</em> to stay.</p></div>
+      <div class="card"><span class="label">Risk-averse with new brands</span><h4>Provenance is permission</h4><p>Founder story, craft, "first customers" framing — these aren't fluff to Paul. They're the permission slip that lets a cautious buyer say yes to the unknown.</p></div>
+      <div class="card"><span class="label">Reciprocal</span><h4>Give first, he commits</h4><p>A complimentary gift or genuine welcome flips him from evaluating to belonging. Small generosity buys outsized goodwill from this type.</p></div>
+      <div class="card"><span class="label">Reason → Season → Lifetime</span><h4>One win opens the relationship</h4><p>He arrives as a reason. A clean first purchase makes him a season — repeat, referral, gifting. The entire long game is gated behind the one transaction we're currently losing.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 WHAT TO SAY -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">[06]</span><h2 class="sec-title">What to Say to Paul</h2></div>
+    <p class="sec-intro">Right message, right stage. The ad is already speaking his language — keep it. Everything after the click needs new words.</p>
+    <div class="mtable">
+      <div class="mrow">
+        <div class="mhead"><span class="label">Ad</span><span class="st">KEEP AS-IS</span></div>
+        <div class="mbody"><p class="say">"This is the thing you didn't know you wanted."</p><p class="note">Aspirational, identity-led, scroll-stopping. It's converting strangers into clicks — do not touch it while fixing everything downstream.</p></div>
+      </div>
+      <div class="mrow">
+        <div class="mhead"><span class="label">Landing</span><span class="st">FIX — LEAK 1</span></div>
+        <div class="mbody"><p class="say">"Here's why Concour, why it's worth it, and why you can trust us — in one screen."</p><p class="note">Match the ad's promise in five seconds. Founder story, the craft, real proof and reviews, the "you're one of our first" framing. Answer his five-second verdict before he reaches it.</p></div>
+      </div>
+      <div class="mrow">
+        <div class="mhead"><span class="label">Cart</span><span class="st">FIX</span></div>
+        <div class="mbody"><p class="say">"No surprises. Free express shipping, easy returns, a small gift on us."</p><p class="note">Make the risk reversal visible before he clicks checkout, not after. Remove the unknowns he's bracing for.</p></div>
+      </div>
+      <div class="mrow">
+        <div class="mhead"><span class="label">Checkout</span><span class="st">FIX — LEAK 2</span></div>
+        <div class="mbody"><p class="say">"You're in good hands. Trusted payment, total shown, nothing hidden."</p><p class="note">Trust badges, the offer locked and visible, the final number with zero surprise cost. One clean tap to done.</p></div>
+      </div>
+      <div class="mrow">
+        <div class="mhead"><span class="label">After-the-leave</span><span class="st">QUICK WIN</span></div>
+        <div class="mbody"><p class="say">"Still thinking it over? Your gift is waiting."</p><p class="note">Retarget the 607 warm visitors — they're already qualified. This is the cheapest sale in the whole account and it's currently being left on the table.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 WHAT MOVES HIM -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">[07]</span><h2 class="sec-title">The Offers That Move Paul</h2></div>
+    <p class="sec-intro">Ranked for a cautious luxury buyer. Each one removes a specific leak without ever touching the price — value added, not value discounted.</p>
+
+    <div class="offer">
+      <div class="rank">1</div>
+      <div><h4>Free express shipping, first order</h4><p>Kills the single biggest checkout-killer: the surprise cost that ended all four sessions.</p></div>
+      <div class="fixes">Fixes Leak 2</div>
+    </div>
+    <div class="offer">
+      <div class="rank">2</div>
+      <div><h4>Complimentary gift with first order</h4><p>Branded pouch or sample. Triggers reciprocity and adds perceived value — Paul commits when you give first.</p></div>
+      <div class="fixes">Lifts Cart + Trust</div>
+    </div>
+    <div class="offer">
+      <div class="rank">3</div>
+      <div><h4>Founder's Circle framing</h4><p>"You're one of our first customers." Turns the cold-brand weakness into status and gentle urgency.</p></div>
+      <div class="fixes">Fixes Leak 1</div>
+    </div>
+    <div class="offer">
+      <div class="rank">4</div>
+      <div><h4>Personalisation option</h4><p>Monogram or made-for-you. Raises commitment and perceived value; lowers the regret that drives abandonment.</p></div>
+      <div class="fixes">Lifts AOV + Cart</div>
+    </div>
+    <div class="offer">
+      <div class="rank">5</div>
+      <div><h4>Starter bundle at a compelling AOV</h4><p>Raises order value so the CPA math clears comfortably the moment conversion returns.</p></div>
+      <div class="fixes">Strengthens Economics</div>
+    </div>
+
+    <p class="nodisc">One rule, straight from the playbook: never discount a luxury product. Discounting tells Paul it wasn't worth the price to begin with. Add value, protect the price.</p>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<div class="close">
+  <div class="wrap">
+    <p class="q">"The ads are not the problem. The funnel is. Paul came to the door. <b>Now we open it.</b>"</p>
+    <p class="by">Customer Dossier · Built from live data + the Easy-Win Playbook</p>
+  </div>
+</div>
+
+<div class="foot">CONCOUR UK · MEDIA BUYING · CONFIDENTIAL · AVATAR: PAUL</div>
+
+</body>
+</html>
